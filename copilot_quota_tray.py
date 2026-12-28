@@ -18,6 +18,8 @@ gi.require_version("Gtk", "3.0")
 gi.require_version("AyatanaAppIndicator3", "0.1")
 from gi.repository import AyatanaAppIndicator3 as Indicator, GLib, Gtk
 
+from autostart import login_item
+
 ROOT = Path(__file__).resolve().parent
 LABELS = {"chat": "Chat", "premium_interactions": "Premium interactions"}
 DASHBOARD = "https://github.com/settings/copilot/features"
@@ -120,11 +122,16 @@ class Tray:
         for label, action in [
             (refresh_label, self.refresh),
             ("Open Copilot settings", lambda: webbrowser.open(DASHBOARD)),
-            ("Quit", Gtk.main_quit),
         ]:
             item = Gtk.MenuItem(label=label)
             item.connect("activate", lambda _, callback=action: callback())
             menu.append(item)
+        menu.append(login_item(
+            "copilot-quota-tray", "GitHub Copilot Quota Tray", __file__, ("PATH", "COPILOT_QUOTA_NODE"),
+        ))
+        quit_item = Gtk.MenuItem(label="Quit")
+        quit_item.connect("activate", lambda _: Gtk.main_quit())
+        menu.append(quit_item)
         menu.show_all()
         self.indicator.set_menu(menu)
 
