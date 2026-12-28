@@ -1,6 +1,7 @@
 # GitHub Copilot Quota Tray
 
-A Linux status indicator for GitHub Copilot usage, designed for Pop!_OS COSMIC.
+Track GitHub Copilot account quotas in the Pop!_OS COSMIC system tray.
+
 The tray ring displays the lowest remaining percentage across reported limited
 quotas as a rounded whole number in its center. Green means above 35%, amber means above 15% through 35%, and red means
 15% or lower. A gray ring indicates unavailable data or a failed refresh. The
