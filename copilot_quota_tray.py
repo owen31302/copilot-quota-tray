@@ -10,8 +10,9 @@ import subprocess
 from tempfile import TemporaryDirectory
 import webbrowser
 
-import cairo
 import gi
+
+from tray_icon import draw_quota_icon
 
 gi.require_version("Gtk", "3.0")
 gi.require_version("AyatanaAppIndicator3", "0.1")
@@ -70,36 +71,6 @@ def describe(key, snapshot, *, menu=False):
     return line
 
 
-def draw_ring(path, remaining, *, unlimited=False):
-    surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, 64, 64)
-    context = cairo.Context(surface)
-    context.set_line_width(9)
-    context.set_line_cap(cairo.LINE_CAP_ROUND)
-    context.set_source_rgba(0.55, 0.60, 0.65, 0.8)
-    context.arc(32, 32, 23, 0, math.tau)
-    context.stroke()
-    if remaining is not None:
-        color = ((1, 0.30, 0.31) if remaining <= 15 else
-                 (0.98, 0.75, 0.14) if remaining <= 35 else (0.29, 0.87, 0.50))
-        context.set_source_rgb(*color)
-        start = -math.pi / 2
-        if remaining:
-            context.arc(32, 32, 23, start, start + math.tau * remaining / 100)
-            context.stroke()
-
-        label = "∞" if unlimited else f"{remaining:.0f}"
-        context.select_font_face("sans-serif", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
-        context.set_font_size(30 if len(label) <= 2 else 22)
-        bounds = context.text_extents(label)
-        context.move_to(
-            32 - bounds.x_bearing - bounds.width / 2,
-            32 - bounds.y_bearing - bounds.height / 2,
-        )
-        context.set_source_rgb(1, 1, 1)
-        context.show_text(label)
-    surface.write_to_png(str(path))
-
-
 class Tray:
     def __init__(self, icon_dir):
         self.icon_dir = Path(icon_dir)
@@ -128,7 +99,9 @@ class Tray:
         if unlimited:
             remaining = 100
         icon = self.icon_dir / self.icons[self.icon_index]
-        draw_ring(icon, remaining if not self.status else None, unlimited=unlimited)
+        displayed = remaining if not self.status else None
+        label = "?" if displayed is None else "∞" if unlimited else f"{displayed:.0f}"
+        draw_quota_icon(icon, displayed, label)
         self.indicator.set_icon_full(str(icon), "GitHub Copilot quota")
         self.icon_index ^= 1
 

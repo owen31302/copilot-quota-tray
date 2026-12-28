@@ -2,13 +2,13 @@
 
 Track GitHub Copilot account quotas in the Pop!_OS COSMIC system tray.
 
-The tray ring displays the lowest remaining percentage across reported limited
-quotas as a rounded whole number in its center. Green means above 35%, amber means above 15% through 35%, and red means
+The Copilot badge identifies the tray icon. The ring displays the lowest
+remaining percentage across reported limited quotas as a rounded whole number. Green means above 35%, amber means above 15% through 35%, and red means
 15% or lower. A gray ring indicates unavailable data or a failed refresh. The
 menu shows each reported quota with used and included quantities and a
 local-time reset when GitHub supplies those values.
 
-![Copilot quota menu on COSMIC showing Chat at 41.9% remaining](docs/tray.png)
+![Branded Copilot quota tray on COSMIC showing Chat at 41.9% remaining](docs/copilot-branded-menu.png)
 
 The green Copilot ring rounds 41.9% remaining to 42. The menu shows the exact value and reset time.
 
@@ -43,3 +43,5 @@ and reset times are shown only for categories that return them.
 
 Quota data comes from the [Copilot SDK account quota RPC](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/usage-and-billing).
 The app reads the account quota without submitting a model prompt.
+
+The Copilot badge is from [GitHub Primer Octicons](https://github.com/primer/octicons/blob/main/icons/copilot-24.svg). See the included [MIT license](OCTICONS-LICENSE).
