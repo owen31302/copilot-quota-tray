@@ -25,11 +25,11 @@ Install the system packages on Pop!_OS or Ubuntu:
 sudo apt install python3-gi python3-cairo gir1.2-gtk-3.0 gir1.2-ayatanaappindicator3-0.1
 ```
 
-Clone the repository and install the Copilot SDK:
+Download and extract **Source code (tar.gz)** from the [latest release](https://github.com/owen31302/copilot-quota-tray/releases/latest). Open a terminal in the extracted directory.
+
+Install the Copilot SDK:
 
 ```sh
-git clone https://github.com/owen31302/copilot-quota-tray.git
-cd copilot-quota-tray
 npm ci
 ```
 
@@ -42,6 +42,16 @@ From the project directory, start the tray:
 ```
 
 Add `--once` to print the current quota and exit. If the tray cannot find Node.js, set `COPILOT_QUOTA_NODE` to the absolute path of your Node.js executable.
+
+## Development version
+
+Clone the repository if you want to test unreleased changes or contribute:
+
+```sh
+git clone https://github.com/owen31302/copilot-quota-tray.git
+cd copilot-quota-tray
+npm ci
+```
 
 ## Refresh behavior
 
