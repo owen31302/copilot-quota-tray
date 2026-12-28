@@ -43,6 +43,12 @@ From the project directory, start the tray:
 
 Add `--once` to print the current quota and exit. If the tray cannot find Node.js, set `COPILOT_QUOTA_NODE` to the absolute path of your Node.js executable.
 
+### Start at login
+
+Open the tray icon menu and check **Start at login** to launch the tray
+automatically when you sign in to Pop!_OS COSMIC. Uncheck it to turn off
+automatic startup. The tray stays open for your current session.
+
 ## Development version
 
 Clone the repository if you want to test unreleased changes or contribute:
