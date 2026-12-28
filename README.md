@@ -9,7 +9,7 @@ local-time reset when GitHub supplies those values.
 
 ![COSMIC panel with the Copilot quota ring reading 42](docs/tray.png)
 
-The green ring on the right is GitHub Copilot. It reads 42% remaining.
+The green ring on the left is GitHub Copilot. It reads 42% remaining.
 
 ## Setup
 
