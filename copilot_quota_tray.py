@@ -43,15 +43,16 @@ def percentage(snapshot):
     return None
 
 
-def describe(key, snapshot):
+def describe(key, snapshot, *, menu=False):
     label = LABELS.get(key, key.replace("_", " ").capitalize())
+    prefix = "" if menu and key == "chat" else f"{label}: "
     remaining = percentage(snapshot)
     if snapshot.get("isUnlimitedEntitlement"):
-        line = f"{label}: Unlimited"
+        line = f"{prefix}Unlimited"
     elif remaining is None:
-        line = f"{label}: Remaining unknown"
+        line = f"{prefix}Remaining unknown"
     else:
-        line = f"{label}: {remaining:g}% left"
+        line = f"{prefix}{remaining:g}% left"
     used = snapshot.get("usedRequests")
     total = snapshot.get("entitlementRequests")
     if type(used) in (int, float) and type(total) in (int, float) and total > 0:
@@ -62,7 +63,8 @@ def describe(key, snapshot):
             date = datetime.fromisoformat(reset.replace("Z", "+00:00"))
             if date.tzinfo:
                 date = date.astimezone()
-            line += date.strftime(" · Resets %b %d, %H:%M %Z").rstrip()
+            separator = "\n" if menu else " · "
+            line += separator + date.strftime("Resets %b %d, %H:%M %Z").rstrip()
         except ValueError:
             pass
     return line
@@ -132,16 +134,18 @@ class Tray:
 
         menu = Gtk.Menu()
         lines = [self.status] if self.status else []
-        lines += [describe(key, snapshot) for key, snapshot in self.snapshots.items()]
-        if self.updated:
-            lines.append(self.updated.strftime("Last successful refresh %H:%M:%S"))
+        for key, snapshot in self.snapshots.items():
+            lines.extend(describe(key, snapshot, menu=True).splitlines())
         for line in lines:
             item = Gtk.MenuItem(label=line)
             item.set_sensitive(False)
             menu.append(item)
         menu.append(Gtk.SeparatorMenuItem())
+        refresh_label = "Refresh now"
+        if self.updated:
+            refresh_label += self.updated.strftime(" · Last successful %H:%M:%S")
         for label, action in [
-            ("Refresh now", self.refresh),
+            (refresh_label, self.refresh),
             ("Open Copilot settings", lambda: webbrowser.open(DASHBOARD)),
             ("Quit", Gtk.main_quit),
         ]:
