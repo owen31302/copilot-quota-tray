@@ -2,46 +2,51 @@
 
 Track GitHub Copilot account quotas in the Pop!_OS COSMIC system tray.
 
-The Copilot badge identifies the tray icon. The ring displays the lowest
-remaining percentage across reported limited quotas as a rounded whole number. Green means above 35%, amber means above 15% through 35%, and red means
-15% or lower. A gray ring indicates unavailable data or a failed refresh. The
-menu shows each reported quota with used and included quantities and a
-local-time reset when GitHub supplies those values.
+![GitHub Copilot quota tray showing 41.9% remaining and the reset time](docs/copilot-branded-menu.png)
 
-![Branded Copilot quota tray on COSMIC showing Chat at 41.9% remaining](docs/copilot-branded-menu.png)
+## Features
 
-The green Copilot ring rounds 41.9% remaining to 42. The menu shows the exact value and reset time.
+- The GitHub Copilot badge identifies the tray icon. The ring shows the lowest available remaining percentage, rounded to a whole number.
+- Green means above 35% remaining, amber means above 15% through 35%, and red means 15% or less.
+- The menu shows the exact remaining percentage, usage totals, and a local reset time when available. Code completions are excluded.
 
-## Setup
+## Requirements
 
-Install the system packages on Pop!_OS or Ubuntu if needed:
+- Python 3.10 or later.
+- GTK 3, AyatanaAppIndicator3, and pycairo.
+- Node.js 20.19 or later in the Node.js 20 series, or Node.js 22.12 or later.
+- An active GitHub Copilot account. To sign in, open the Copilot CLI and run `/login`.
+
+## Installation
+
+Install the system packages on Pop!_OS or Ubuntu:
 
 ```sh
 sudo apt install python3-gi python3-cairo gir1.2-gtk-3.0 gir1.2-ayatanaappindicator3-0.1
 ```
 
-Use Node.js 20.19+ on the 20.x line, or 22.12+. Run these commands from the project
-directory:
+Clone the repository and install the Copilot SDK:
 
 ```sh
+git clone https://github.com/owen31302/copilot-quota-tray.git
+cd copilot-quota-tray
 npm ci
-/usr/bin/python3 copilot_quota_tray.py --once
+```
+
+## Usage
+
+From the project directory, start the tray:
+
+```sh
 /usr/bin/python3 copilot_quota_tray.py
 ```
 
-The SDK's bundled runtime uses the active Copilot account. If you need to sign
-in, run the GitHub Copilot CLI and use `/login`. If your desktop launcher does
-not inherit the terminal's Node.js path, set `COPILOT_QUOTA_NODE` to the
-absolute path of your Node.js executable.
+Add `--once` to print the current quota and exit. If the tray cannot find Node.js, set `COPILOT_QUOTA_NODE` to the absolute path of your Node.js executable.
 
 ## Refresh behavior
 
-The tray fetches a snapshot at launch, every five minutes, and on **Refresh
-now**. On a failed refresh, the last successful values remain visible with
-Code completions are excluded. Unsupported quota categories are omitted,
-and reset times are shown only for categories that return them.
+The tray reads quota via the [Copilot SDK account quota RPC](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/usage-and-billing) at launch and every five minutes. Select **Refresh now** for an immediate update. The same row shows the last successful refresh time.
 
-Quota data comes from the [Copilot SDK account quota RPC](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/usage-and-billing).
-The app reads the account quota without submitting a model prompt.
+If a refresh fails, the tray shows a gray ring and the menu keeps the last successful values alongside the error. The quota lookup does not submit a model prompt.
 
-The Copilot badge is from [GitHub Primer Octicons](https://github.com/primer/octicons/blob/main/icons/copilot-24.svg). See the included [MIT license](OCTICONS-LICENSE).
+The Copilot badge is from [GitHub Primer Octicons](https://github.com/primer/octicons/blob/main/icons/copilot-24.svg) under the included [MIT license](OCTICONS-LICENSE).
