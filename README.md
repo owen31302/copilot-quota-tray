@@ -8,9 +8,9 @@ quotas as a rounded whole number in its center. Green means above 35%, amber mea
 menu shows each reported quota with used and included quantities and a
 local-time reset when GitHub supplies those values.
 
-![COSMIC panel with the Copilot quota ring reading 42](docs/tray.png)
+![Copilot quota menu on COSMIC showing Chat at 41.9% remaining](docs/tray.png)
 
-The green ring on the left is GitHub Copilot. It reads 42% remaining.
+The green Copilot ring rounds 41.9% remaining to 42. The menu shows the exact value and reset time.
 
 ## Setup
 
@@ -38,7 +38,7 @@ absolute path of your Node.js executable.
 
 The tray fetches a snapshot at launch, every five minutes, and on **Refresh
 now**. On a failed refresh, the last successful values remain visible with
-their timestamp and an error message. Unsupported quota categories are omitted,
+Code completions are excluded. Unsupported quota categories are omitted,
 and reset times are shown only for categories that return them.
 
 Quota data comes from the [Copilot SDK account quota RPC](https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/usage-and-billing).

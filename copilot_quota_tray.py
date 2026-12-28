@@ -18,8 +18,7 @@ gi.require_version("AyatanaAppIndicator3", "0.1")
 from gi.repository import AyatanaAppIndicator3 as Indicator, GLib, Gtk
 
 ROOT = Path(__file__).resolve().parent
-LABELS = {"chat": "Chat", "completions": "Completions",
-          "premium_interactions": "Premium interactions"}
+LABELS = {"chat": "Chat", "premium_interactions": "Premium interactions"}
 DASHBOARD = "https://github.com/settings/copilot/features"
 
 
@@ -32,7 +31,8 @@ def fetch():
     if not isinstance(snapshots, dict):
         raise ValueError("Invalid Copilot quota response")
     return {key: value for key, value in snapshots.items()
-            if isinstance(value, dict) and value.get("hasQuota") is not False}
+            if key != "completions" and isinstance(value, dict)
+            and value.get("hasQuota") is not False}
 
 
 def percentage(snapshot):
